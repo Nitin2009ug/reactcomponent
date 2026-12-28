@@ -1,15 +1,41 @@
+import {UseState} from 'react';
+import {Routes, Route, useNavigate} from 'react-router-dom';
+import './App.css';
+import CompA from './componentA.jsx';
+import CompB from './componentB.jsx';
+import CompC from './componentC.jsx';
+import './ComponentA.css';
+import './ComponentB.css';
+import './ComponentC.css';
+import { BrowserRouter } from 'react-router-dom';
 
-import './App.css'
-
-function App() {
-
-  return (
-   <>
-        <h1> HI DINESH SIR </h1>
-        <button onClick={() => alert('Dineshhh sirrrr helloo')}>Touch</button>
-
-   </>
-  )
+function Navigation()
+{
+  const navigate = useNavigate();
+  return(
+    <div> 
+      <button onClick={()=>navigate('/a')}>Component A</button>
+      <button onClick={()=>navigate('/b')}>Component B</button>
+      <button onClick={()=>navigate('/c')}>Component C</button>
+    </div>
+  );
 }
 
-export default App
+function App()
+{
+  return(
+    <>
+      <BrowserRouter> 
+        <Navigation/>
+        <Routes>
+          <Route path='/a' element={<CompA/>}/>
+          <Route path='/b' element={<CompB/>}/>
+          <Route path='/c' element={<CompC/>}/>
+        </Routes>
+      </BrowserRouter>
+    </>
+  );
+
+}
+
+export default App;
